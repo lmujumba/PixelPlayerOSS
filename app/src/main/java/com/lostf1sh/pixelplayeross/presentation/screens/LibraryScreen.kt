@@ -1702,11 +1702,13 @@ fun LibraryScreen(
                                                 )
                                             },
                                             onPlaySong = { song, queue ->
-                                                playerViewModel.showAndPlaySong(
-                                                    song,
-                                                    queue,
-                                                    currentFolder?.name ?: defaultFolderName
-                                                )
+                                                playerViewModel.onSongTapped(song) {
+                                                    playerViewModel.showAndPlaySong(
+                                                        song,
+                                                        queue,
+                                                        currentFolder?.name ?: defaultFolderName
+                                                    )
+                                                }
                                             },
                                             onMoreOptionsClick = stableOnMoreOptionsClick,
                                             isPlaylistView = playerUiState.isFoldersPlaylistView,

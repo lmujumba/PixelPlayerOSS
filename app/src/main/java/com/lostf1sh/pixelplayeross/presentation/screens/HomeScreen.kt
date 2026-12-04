@@ -455,10 +455,12 @@ fun HomeScreen(
                                         )
                                     },
                                     onSongClick = { song ->
-                                        if (usesFallbackHomeMix) {
-                                            playerViewModel.showAndPlaySongFromLibrary(song, queueName = yourMixQueueName)
-                                        } else {
-                                            playerViewModel.showAndPlaySong(song, yourMixSongs, yourMixQueueName)
+                                        playerViewModel.onSongTapped(song) {
+                                            if (usesFallbackHomeMix) {
+                                                playerViewModel.showAndPlaySongFromLibrary(song, queueName = yourMixQueueName)
+                                            } else {
+                                                playerViewModel.showAndPlaySong(song, yourMixSongs, yourMixQueueName)
+                                            }
                                         }
                                     }
                                 )
@@ -508,10 +510,12 @@ fun HomeScreen(
                                 )
                             },
                             onSongClick = { song ->
-                                if (usesFallbackHomeMix) {
-                                    playerViewModel.showAndPlaySongFromLibrary(song, queueName = yourMixQueueName)
-                                } else {
-                                    playerViewModel.showAndPlaySong(song, yourMixSongs, yourMixQueueName)
+                                playerViewModel.onSongTapped(song) {
+                                    if (usesFallbackHomeMix) {
+                                        playerViewModel.showAndPlaySongFromLibrary(song, queueName = yourMixQueueName)
+                                    } else {
+                                        playerViewModel.showAndPlaySong(song, yourMixSongs, yourMixQueueName)
+                                    }
                                 }
                             }
                         )
@@ -615,11 +619,13 @@ fun HomeScreen(
                             RecentlyAddedSection(
                                 songs = homeMixPreviewSongs,
                                 onSongClick = { song ->
-                                    playerViewModel.showAndPlaySong(
-                                        song = song,
-                                        contextSongs = homeMixPreviewSongs,
-                                        queueName = recentlyAddedQueueName
-                                    )
+                                    playerViewModel.onSongTapped(song) {
+                                        playerViewModel.showAndPlaySong(
+                                            song = song,
+                                            contextSongs = homeMixPreviewSongs,
+                                            queueName = recentlyAddedQueueName
+                                        )
+                                    }
                                 },
                                 onSongLongClick = { song ->
                                     songForOptions = HomeSongOptions(
@@ -712,11 +718,13 @@ fun HomeScreen(
                             RecentlyAddedSection(
                                 songs = homeMixPreviewSongs,
                                 onSongClick = { song ->
-                                    playerViewModel.showAndPlaySong(
-                                        song = song,
-                                        contextSongs = homeMixPreviewSongs,
-                                        queueName = recentlyAddedQueueName
-                                    )
+                                    playerViewModel.onSongTapped(song) {
+                                        playerViewModel.showAndPlaySong(
+                                            song = song,
+                                            contextSongs = homeMixPreviewSongs,
+                                            queueName = recentlyAddedQueueName
+                                        )
+                                    }
                                 },
                                 onSongLongClick = { song ->
                                     songForOptions = HomeSongOptions(

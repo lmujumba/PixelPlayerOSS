@@ -364,12 +364,14 @@ private fun DailyMixSongList(
                 customShape = RoundedCornerShape(10.dp),
                 showAlbumArt = false,
                 onClick = {
-                    playerViewModel.showAndPlaySong(
-                        song = song,
-                        contextSongs = playbackQueue,
-                        queueName = dailyMixQueueName,
-                        isVoluntaryPlay = false
-                    )
+                    playerViewModel.onSongTapped(song) {
+                        playerViewModel.showAndPlaySong(
+                            song = song,
+                            contextSongs = playbackQueue,
+                            queueName = dailyMixQueueName,
+                            isVoluntaryPlay = false
+                        )
+                    }
                 },
                 modifier = Modifier.fillMaxWidth()
             )

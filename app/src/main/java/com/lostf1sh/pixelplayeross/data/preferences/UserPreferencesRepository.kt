@@ -259,6 +259,7 @@ constructor(
         val AUTOPLAY_ON_SKIP = booleanPreferencesKey("autoplay_on_skip")
         val PREVIOUS_BUTTON_BEHAVIOR = stringPreferencesKey("previous_button_behavior")
         val SWIPE_TO_QUEUE_ACTION = stringPreferencesKey("swipe_to_queue_action")
+        val TAP_ACTION = stringPreferencesKey("tap_action")
         val HAPTICS_ENABLED = booleanPreferencesKey("haptics_enabled")
         val ADVANCED_PERFORMANCE_DIAGNOSTICS_ENABLED =
             booleanPreferencesKey("advanced_performance_diagnostics_enabled")
@@ -2112,6 +2113,17 @@ constructor(
     suspend fun setSwipeToQueueAction(action: SwipeToQueueAction) {
         dataStore.edit { preferences ->
             preferences[PreferencesKeys.SWIPE_TO_QUEUE_ACTION] = action.storageKey
+        }
+    }
+
+    val tapActionFlow: Flow<TapAction> =
+        dataStore.data.map { preferences ->
+            TapAction.fromStorageKey(preferences[PreferencesKeys.TAP_ACTION])
+        }.distinctUntilChanged()
+
+    suspend fun setTapAction(action: TapAction) {
+        dataStore.edit { preferences ->
+            preferences[PreferencesKeys.TAP_ACTION] = action.storageKey
         }
     }
 

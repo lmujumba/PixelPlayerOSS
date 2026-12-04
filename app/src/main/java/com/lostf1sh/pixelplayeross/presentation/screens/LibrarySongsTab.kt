@@ -315,7 +315,7 @@ fun LibrarySongsTab(
                                         if (isSelectionMode) {
                                             { onSongSelectionToggle(song) }
                                         } else {
-                                            { playerViewModel.showAndPlaySongFromLibrary(song) }
+                                            { playerViewModel.onSongTapped(song) { playerViewModel.showAndPlaySongFromLibrary(song) } }
                                         }
                                     }
                                     

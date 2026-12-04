@@ -177,6 +177,7 @@ import com.lostf1sh.pixelplayeross.data.preferences.LibraryNavigationMode
 import com.lostf1sh.pixelplayeross.data.preferences.NavBarStyle
 import com.lostf1sh.pixelplayeross.data.preferences.PreviousButtonBehavior
 import com.lostf1sh.pixelplayeross.data.preferences.SwipeToQueueAction
+import com.lostf1sh.pixelplayeross.data.preferences.TapAction
 import com.lostf1sh.pixelplayeross.data.preferences.ThemePreference
 import com.lostf1sh.pixelplayeross.data.preferences.ThemePreset
 import com.lostf1sh.pixelplayeross.data.preferences.InterfaceAppearance
@@ -1143,6 +1144,39 @@ fun SettingsCategoryScreen(
                                     onCheckedChange = { settingsViewModel.setShowQueueHistory(it) },
                                     leadingIcon = { Icon(painterResource(R.drawable.rounded_queue_music_24), null, tint = MaterialTheme.colorScheme.secondary) },
                                     modifier = Modifier.settingHighlight("item_playback_show_queue_history", highlightKey)
+                                )
+                            }
+
+                            SettingsSubsection(title = stringResource(R.string.setcat_tap_action_section)) {
+                                ThemeSelectorItem(
+                                    label = stringResource(R.string.setcat_tap_action_title),
+                                    description = stringResource(R.string.setcat_tap_action_description),
+                                    options = linkedMapOf(
+                                        TapAction.PLAY_NOW.storageKey to
+                                            stringResource(R.string.setcat_tap_action_play_now),
+                                        TapAction.PLAY_NEXT.storageKey to
+                                            stringResource(R.string.setcat_tap_action_play_next),
+                                        TapAction.ADD_TO_QUEUE.storageKey to
+                                            stringResource(R.string.setcat_tap_action_add_to_queue),
+                                        TapAction.ASK.storageKey to
+                                            stringResource(R.string.setcat_tap_action_ask)
+                                    ),
+                                    optionDescriptions = mapOf(
+                                        TapAction.PLAY_NOW.storageKey to
+                                            stringResource(R.string.setcat_tap_action_play_now_description),
+                                        TapAction.PLAY_NEXT.storageKey to
+                                            stringResource(R.string.setcat_tap_action_play_next_description),
+                                        TapAction.ADD_TO_QUEUE.storageKey to
+                                            stringResource(R.string.setcat_tap_action_add_to_queue_description),
+                                        TapAction.ASK.storageKey to
+                                            stringResource(R.string.setcat_tap_action_ask_description)
+                                    ),
+                                    selectedKey = uiState.tapAction.storageKey,
+                                    onSelectionChanged = { key ->
+                                        settingsViewModel.setTapAction(TapAction.fromStorageKey(key))
+                                    },
+                                    leadingIcon = { Icon(painterResource(R.drawable.rounded_touch_app_24), null, tint = MaterialTheme.colorScheme.secondary) },
+                                    modifier = Modifier.settingHighlight("item_playback_tap_action", highlightKey)
                                 )
                             }
 

@@ -863,12 +863,14 @@ fun PlaylistDetailScreen(
                                                 if (isSelectionMode) {
                                                     selection.toggle(selectionKey)
                                                 } else {
-                                                    playerViewModel.playSongs(
-                                                        localReorderableSongs,
-                                                        song,
-                                                        currentPlaylist.name,
-                                                        currentPlaylist.id
-                                                    )
+                                                    playerViewModel.onSongTapped(song) {
+                                                        playerViewModel.playSongs(
+                                                            localReorderableSongs,
+                                                            song,
+                                                            currentPlaylist.name,
+                                                            currentPlaylist.id
+                                                        )
+                                                    }
                                                 }
                                             },
                                             onLongClick = if (!isReorderModeEnabled && !isRemoveModeEnabled) {

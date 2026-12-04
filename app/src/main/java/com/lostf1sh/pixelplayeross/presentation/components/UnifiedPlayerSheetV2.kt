@@ -143,6 +143,8 @@ fun UnifiedPlayerSheetV2(
         playerViewModel.onDeletePermissionResult(result.resultCode == android.app.Activity.RESULT_OK)
     }
 
+    TapActionSheetHost(playerViewModel)
+
     LaunchedEffect(playerViewModel, lifecycleOwner) {
         lifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
             launch {

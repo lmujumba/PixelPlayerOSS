@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setcat_tap_action_section">Song tap action</string>
+    <string name="setcat_tap_action_title">When music is playing</string>
+    <string name="setcat_tap_action_description">What tapping a song does while another song is playing.</string>
+    <string name="setcat_tap_action_play_now">Play now</string>
+    <string name="setcat_tap_action_play_now_description">Replaces the queue and plays the song.</string>
+    <string name="setcat_tap_action_play_next">Play next</string>
+    <string name="setcat_tap_action_play_next_description">Adds the song right after the one playing.</string>
+    <string name="setcat_tap_action_add_to_queue">Add to queue</string>
+    <string name="setcat_tap_action_add_to_queue_description">Adds the song to the end of the queue.</string>
+    <string name="setcat_tap_action_ask">Ask me</string>
+    <string name="setcat_tap_action_ask_description">Asks which one every time.</string>
+</resources>

@@ -536,7 +536,7 @@ fun AlbumDetailScreen(
                                         playerViewModel.selectSongForInfo(song)
                                         showSongInfoBottomSheet = true
                                     },
-                                    onClick = { playerViewModel.showAndPlaySong(song, songs) }
+                                    onClick = { playerViewModel.onSongTapped(song) { playerViewModel.showAndPlaySong(song, songs) } }
                                 )
                             }
                         }

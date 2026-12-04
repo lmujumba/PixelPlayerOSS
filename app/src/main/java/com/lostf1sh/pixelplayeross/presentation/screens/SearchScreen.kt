@@ -1217,8 +1217,11 @@ fun SearchResultsList(
             } else {
                 listOf(song)
             }
-            playerViewModel.showAndPlaySong(song, playbackQueue, searchQueueName)
-            onItemSelected()
+            // Search only closes after a real play, so several songs can be queued in a row.
+            playerViewModel.onSongTapped(song) {
+                playerViewModel.showAndPlaySong(song, playbackQueue, searchQueueName)
+                onItemSelected()
+            }
         }
     }
 

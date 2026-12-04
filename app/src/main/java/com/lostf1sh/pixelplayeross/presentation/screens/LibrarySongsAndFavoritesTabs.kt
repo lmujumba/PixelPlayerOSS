@@ -273,7 +273,7 @@ fun LibraryFavoritesTab(
                                         if (isSelectionMode) {
                                             onSongSelectionToggle(song)
                                         } else {
-                                            playerViewModel.showAndPlaySongFromFavorites(song)
+                                            playerViewModel.onSongTapped(song) { playerViewModel.showAndPlaySongFromFavorites(song) }
                                         }
                                     }
                                 )
@@ -444,7 +444,7 @@ fun LibrarySongsTabPaginated(
                                         { songFromListItem -> onMoreOptionsClick(songFromListItem) }
                                     }
                                     val rememberedOnClick: () -> Unit = remember(song) {
-                                        { playerViewModel.showAndPlaySongFromLibrary(song) }
+                                        { playerViewModel.onSongTapped(song) { playerViewModel.showAndPlaySongFromLibrary(song) } }
                                     }
 
                                     EnhancedSongListItem(

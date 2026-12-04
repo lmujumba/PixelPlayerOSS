@@ -257,11 +257,13 @@ fun RecentlyPlayedScreen(
                                 isCurrentSong = currentSongId == item.song.id,
                                 isPlaying = currentSongId == item.song.id && isPlaying,
                                 onClick = {
-                                    playerViewModel.playSongs(
-                                        songsToPlay = queueSongs,
-                                        startSong = item.song,
-                                        queueName = queueRecentlyPlayed
-                                    )
+                                    playerViewModel.onSongTapped(item.song) {
+                                        playerViewModel.playSongs(
+                                            songsToPlay = queueSongs,
+                                            startSong = item.song,
+                                            queueName = queueRecentlyPlayed
+                                        )
+                                    }
                                 },
                                 onSwipeToQueue = swipeToQueue?.let { { it(item.song) } },
                                 onMoreOptionsClick = { song ->

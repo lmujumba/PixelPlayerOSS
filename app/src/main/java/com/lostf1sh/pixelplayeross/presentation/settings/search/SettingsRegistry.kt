@@ -761,6 +761,18 @@ object SettingsRegistry {
                 getValue = { it.showQueueHistory },
                 onToggle = { viewModel, checked -> viewModel.setShowQueueHistory(checked) }
             ),
+            SettingSpec(
+                id = "playback_tap_action",
+                itemKey = "item_playback_tap_action",
+                titleRes = R.string.setcat_tap_action_section,
+                subtitleRes = R.string.setcat_tap_action_description,
+                category = SettingsCategory.PLAYBACK,
+                subscreenRoute = Screen.SettingsCategory.createRoute("playback"),
+                type = SettingType.NAVIGABLE_CARD,
+                keywordsStatic = listOf(
+                    "tap", "song tap", "play next", "add to queue", "queue", "ask", "blackplayer"
+                )
+            ),
 
             // --- BEHAVIOR CATEGORY ---
             SettingSpec(

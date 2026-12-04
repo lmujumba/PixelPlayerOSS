@@ -603,7 +603,7 @@ fun ArtistDetailScreen(
                                             selection.toggle(song.id)
                                         },
                                         onSongClick = {
-                                            playerViewModel.showAndPlaySong(song, section.songs)
+                                            playerViewModel.onSongTapped(song) { playerViewModel.showAndPlaySong(song, section.songs) }
                                         },
                                         onSwipeToQueue = swipeToQueue?.let { { it(song) } },
                                         onMoreOptionsClick = {

@@ -61,6 +61,7 @@ import com.lostf1sh.pixelplayeross.data.preferences.AlbumArtQuality
 import com.lostf1sh.pixelplayeross.data.preferences.ThemePreference
 import com.lostf1sh.pixelplayeross.data.preferences.restartsAtPosition
 import com.lostf1sh.pixelplayeross.data.preferences.SwipeToQueueAction
+import com.lostf1sh.pixelplayeross.data.preferences.TapAction
 import com.lostf1sh.pixelplayeross.data.repository.LyricsSearchResult
 import com.lostf1sh.pixelplayeross.data.repository.MusicRepository
 import com.lostf1sh.pixelplayeross.data.service.MusicNotificationProvider
@@ -461,6 +462,23 @@ class PlayerViewModel @Inject constructor(
             started = SharingStarted.WhileSubscribed(5000),
             initialValue = SwipeToQueueAction.OFF
         )
+
+    // Song tap action: Eagerly so the very first tap already sees the saved choice.
+    val tapAction: StateFlow<TapAction> = userPreferencesRepository.tapActionFlow
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.Eagerly,
+            initialValue = TapAction.DEFAULT
+        )
+
+    private class PendingTap(val song: Song, val playNow: () -> Unit)
+    private val _pendingTap = MutableStateFlow<PendingTap?>(null)
+
+    /** The song waiting for an "Ask me" answer, or null when no sheet is open. */
+    val pendingTapSong: StateFlow<Song?> = _pendingTap
+        .map { it?.song }
+        .distinctUntilChanged()
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), null)
 
     val navBarCompactMode: StateFlow<Boolean> = userPreferencesRepository.navBarCompactModeFlow
         .stateIn(
@@ -3388,6 +3406,56 @@ class PlayerViewModel @Inject constructor(
             }
 
             controller.addMediaItem(insertionIndex, mediaItem)
+        }
+    }
+
+    /**
+     * Called when the user taps a song in a list. [playNow] is the screen's own
+     * "play this song" code; it runs when the tap should simply play.
+     */
+    fun onSongTapped(song: Song, playNow: () -> Unit) {
+        val action = tapAction.value
+        if (action == TapAction.PLAY_NOW || !shouldInterceptTap(song)) {
+            playNow()
+            return
+        }
+        when (action) {
+            TapAction.PLAY_NEXT, TapAction.ADD_TO_QUEUE -> applyTapChoice(song, action, playNow)
+            TapAction.ASK -> _pendingTap.value = PendingTap(song, playNow)
+            TapAction.PLAY_NOW -> playNow()
+        }
+    }
+
+    fun confirmPendingTap(choice: TapAction) {
+        val pending = _pendingTap.value ?: return
+        _pendingTap.value = null
+        applyTapChoice(pending.song, choice, pending.playNow)
+    }
+
+    fun dismissPendingTap() {
+        _pendingTap.value = null
+    }
+
+    // Only step in when something else is already playing.
+    private fun shouldInterceptTap(song: Song): Boolean {
+        val controller = mediaController ?: return false
+        val hasActivePlayback = controller.mediaItemCount > 0 &&
+            _playerUiState.value.currentPlaybackQueue.isNotEmpty()
+        val isCurrentSong = stablePlayerState.value.currentSong?.id == song.id
+        return hasActivePlayback && !isCurrentSong
+    }
+
+    private fun applyTapChoice(song: Song, choice: TapAction, playNow: () -> Unit) {
+        when (choice) {
+            TapAction.PLAY_NEXT -> {
+                addSongNextToQueue(song)
+                sendToast(context.getString(R.string.toast_playing_next))
+            }
+            TapAction.ADD_TO_QUEUE -> {
+                addSongToQueue(song)
+                sendToast(context.getString(R.string.toast_added_to_queue))
+            }
+            else -> playNow()
         }
     }
 
